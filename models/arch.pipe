@@ -1,0 +1,11 @@
+# Airstream timing bridge. Bob uses X across, Z up.
+smooth(43)
+def pair(z) = [(x,0,z) for x in [-6.92,6.92]]
+feet = box(1.08,1.4,0.8,at=pair(0.4)) | bevel(all,0.13,segs=3) | mat("rubber")
+pylons = box(0.85,0.82,5.4,at=pair(2.85)) | bevel(all,0.14,segs=3) | mat("red_plastic",color=(0.9,0.08,0.19),metallic=0.26)
+pylonrings = box(0.9,0.87,0.18,at=[(x,0,z) for x in [-6.92,6.92] for z in [1,1.4,1.8,3.8,4.2]]) | bevel(vertical,0.14,segs=3) | mat("ceramic")
+deck = box(14.9,1.1,1.35,at=(0,0,5.35)) | bevel(all,0.21,segs=4) | mat(color=(0.11,0.09,0.26),roughness=0.35)
+visor = box(14.4,1.18,0.22,at=(0,0,5.97)) | bevel(all,0.085,segs=3) | mat("gold",color=(1,0.68,0.04))
+crossbar = box(12.3,0.76,0.19,at=(0,0,4.68)) | bevel(all,0.05,segs=2) | mat("brushed_steel")
+pods = cyl(0.32,0.42,axis=y,at=[(i*0.86,0,4.47) for i in range(-2,3)]) | mat("rubber")
+bolts = cyl(0.06,1.15,axis=y,segs=8,at=[(x,0,z) for x in [-7,7] for z in [5,5.6]]) | mat("chrome")

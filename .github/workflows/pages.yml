@@ -5,33 +5,37 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: github-pages
   cancel-in-progress: false
 jobs:
-  publish:
+  check-and-build:
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  publish:
+    needs: check-and-build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
         with:
           enablement: true
-      - uses: actions/setup-node@v4
-        if: hashFiles('package-lock.json') != ''
-        with:
-          node-version: 22
-          cache: npm
-      - if: hashFiles('index.html') != ''
-        run: npm ci --ignore-scripts && npm test && npm run build
-      - uses: actions/upload-pages-artifact@v3
-        if: hashFiles('index.html') != ''
-        with:
-          path: _site
       - id: deploy
-        if: hashFiles('index.html') != ''
         uses: actions/deploy-pages@v4

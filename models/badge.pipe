@@ -1,0 +1,6 @@
+# Chrome winged, enamelled hub medallion on rear luggage fairing
+smooth(38)
+wings = extrude2d([(0,0.028),(0.143,0.036),(0.118,0.005),(0.039,-0.033),(0,-0.029)],0,0.011) | bevel(all,0.002,segs=2) | mirror(x) | rot(90,0,0) | mat("brushed_steel")
+trim = cyl(0.057,0.024,axis=y) | bevel(rim,0.004,segs=2) | mat("gold")
+enamel = cyl(0.046,0.012,axis=y,at=(0,-0.012,0)) | mat(color=(0.12,0.08,0.32),roughness=0.24)
+bolt = extrude2d([(0.017,0.039),(-0.027,-0.004),(-0.003,-0.004),(-0.014,-0.038),(0.028,0.008),(0.005,0.008)],0.018,0.021) | rot(90,0,0) | mat("gold",color=(1,0.81,0.14))

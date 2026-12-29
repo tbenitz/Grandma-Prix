@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#26113d">
+  <title>Grandma Grand Prix</title>
+  <link rel="icon" href="./assets/bolt.svg">
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="importmap">
+    {"imports":{"three":"./node_modules/three/build/three.module.min.js","three/webgpu":"./node_modules/three/build/three.webgpu.min.js","three/addons/":"./node_modules/three/examples/jsm/"}}
+  </script>
+</head>
+<body style="margin:0;background:#251339;color:white">
+  <canvas id="world" aria-label="3D racing view"></canvas>
+  <main id="ui"></main>
+  <div id="loading"><span>Grandma Grand Prix</span><small>Warming up the batteries…</small></div>
+  <div id="toast" role="status"></div>
+  <script type="module">
+    import('./src/main.js').catch(e=>{console.error(e);document.getElementById('loading').textContent='Could not start the race. '+e.message;document.getElementById('loading').hidden=false})
+  </script>
+</body>
+</html>
