@@ -110,7 +110,7 @@ export function settings(d,tab,controls){
  let a='';
  if(!tab){
   a=select('quality','Graphics',['Low','Balanced','High','Ultra','Photography'],d.quality)+select('renderer','Renderer',['Auto','WebGPU','WebGL 2'].map(s=>[s,s]),d.renderer)+
-  '<p class="hint">Using '+backend+'. Renderer and anti-aliasing changes apply on reload.</p>'+toggle('adaptive','Adaptive resolution',d.adaptive)+toggle('blur','Speed trails',d.blur)+select('camera','View',viewNames,d.camera)+toggle('assist','Steering assist',d.assist)+toggle('autoDrift','Auto drift',d.autoDrift)
+  '<p class="hint">Using '+backend+'. Renderer and anti-aliasing changes apply on reload.</p>'+toggle('adaptive','Adaptive resolution',d.adaptive)+toggle('blur',backend==='WebGL 2'?'Motion blur and trails':'Speed trails',d.blur)+select('camera','View',viewNames,d.camera)+toggle('assist','Steering assist',d.assist)+toggle('autoDrift','Auto drift',d.autoDrift)
  }else if(tab===1){
   a=toggle('mute','Mute all',d.mute)+toggle('voice','Spoken reactions',d.voice)+['engine','environment','character','effects','music'].map(k=>'<label class="field"><span>'+k+'</span><input type="range" min="0" max="1" step=".01" value="'+d[k]+'" data-key="'+k+'"></label>').join('')+
     '<label class="field"><span>Your music</span><input type="file" accept="audio/*" id="music"></label>'+button('stopMusic','','Clear music','mini')+'<p class="hint">Tracks play from your device for this session. Speech uses available browser voices.</p>'

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {finishPass} from './finishPass.js';
 import {sceneFor,models,clamp,shadow,ball,box,mesh,texture,decal,dispose,renderer} from './graphics.js';
 import {createRider} from './riders.js';
 import {buildCourse} from './courses.js';
@@ -69,6 +70,7 @@ function stadium(scene,track){
 }
 export function raceWorld(race,q){
  const {track:t,config:c}=race,scene=sceneFor(t.id,q);
+ const lens=race.nPlayers===1?finishPass(renderer,q,c.blur):null;
  const venue=race.battle?stadium(scene,t):buildCourse(t.id,t,q);
  scene.add(venue);
  const lights=race.battle?()=>{}:timing(scene,t,0,race.finishS?'START':'GRANDMA  GRAND  PRIX');
@@ -169,9 +171,11 @@ export function raceWorld(race,q){
    if(race.nPlayers>1){renderer.setScissorTest(true);renderer.setScissor(0,innerHeight-(slot+1)*h,w,h)}
    const hide=racers.filter((o,j)=>j!==slot&&o.root.visible&&!orb&&view!==6&&o.root.position.distanceToSquared(cam.position)<15&&Math.abs(state.racers[j].x-x)<2.36&&race.delta(state.racers[j].s,s)*dir<-.85);
    for(const o of hide)o.root.visible=false;
-   venue.cull?.(cam.position);renderer.render(scene,cam);own.driver.visible=true;
+   venue.cull?.(cam.position);
+   if(lens)lens.draw(scene,cam,orb?0:r.speed,orb?0:r.boost);else renderer.render(scene,cam);
+   own.driver.visible=true;
    for(const o of hide)o.root.visible=true;
    if(race.nPlayers>1){renderer.setScissorTest(false);renderer.setViewport(0,0,innerWidth,innerHeight)}
  }
- return {scene,draw,render,racers,dispose:()=>dispose(scene)}
+ return {scene,draw,render,racers,dispose:()=>{lens?.dispose();dispose(scene)}}
 }
